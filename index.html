@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER SECURITY LAB – Cybersecurity Blog & Projects</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+  <!-- Premium Background Effects -->
+  <div class="cyber-bg-wrapper">
+    <div class="cyber-grid"></div>
+    <div class="cyber-glow"></div>
+    <div class="cyber-glow-2"></div>
+    <canvas id="nodes-canvas"></canvas>
+  </div>
+  <div class="scanlines-overlay"></div>
+
+  <!-- Public Interface wrapper -->
+  <div id="public-view">
+    <!-- Top navigation header -->
+    <header class="top-nav">
+      <a href="#" class="nav-logo">CYBER SECURITY <span>LAB</span></a>
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search projects..." class="search-input" id="search-input" />
+      </div>
+      <div class="nav-right">
+        <!-- Interactive gate triggers login panel -->
+        <div class="status-pulse" id="system-status-indicator" style="cursor:pointer;"
+          title="Click for Secure Admin Access">
+          <span class="pulse-dot"></span>
+          <span id="system-status-text">SYSTEM ACTIVE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main blog layout -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-tag">Research &amp; Developments</div>
+        <h1>CYBER SECURITY LAB</h1>
+        <p class="subtitle">Cybersecurity Projects, Research, Demonstrations &amp; Learning Resources</p>
+
+        <div class="terminal-line">
+          <span class="cmd">$ initialize_security_blog</span>
+          <span class="status">ACCESS GRANTED</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="stats-projects-count">15+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stats-domains-count">8</div>
+            <div class="stat-label">Security Domains</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stats-demos-count">50+</div>
+            <div class="stat-label">Demonstrations</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1000+</div>
+            <div class="stat-label">Learning Hours</div>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#projects" class="btn btn-secondary" id="hero-read-blogs">Read Blogs</a>
+        </div>
+      </section>
+
+      <!-- Category Navigation filter bar -->
+      <div class="category-container" id="projects">
+        <div class="category-bar" id="category-bar">
+          <button class="category-btn active" data-category="all" style="--active-accent: var(--accent-pwd);">All
+            Projects</button>
+          <button class="category-btn" data-category="Password Security"
+            style="--active-accent: var(--accent-pwd);">Password Security</button>
+          <button class="category-btn" data-category="Cryptography"
+            style="--active-accent: var(--accent-crypto);">Cryptography</button>
+          <button class="category-btn" data-category="Steganography"
+            style="--active-accent: var(--accent-stego);">Steganography</button>
+          <button class="category-btn" data-category="Malware Analysis"
+            style="--active-accent: var(--accent-malware);">Malware Analysis</button>
+          <button class="category-btn" data-category="Web Security" style="--active-accent: var(--accent-web);">Web
+            Security</button>
+          <button class="category-btn" data-category="AI Security" style="--active-accent: var(--accent-ai);">AI
+            Security</button>
+          <button class="category-btn" data-category="Digital Forensics"
+            style="--active-accent: var(--accent-forensics);">Digital Forensics</button>
+        </div>
+      </div>
+
+      <!-- Featured Project Section -->
+      <section class="featured-section" id="featured-section">
+        <div class="featured-card">
+          <div class="featured-content">
+            <span class="featured-badge">Featured Project</span>
+            <h2 id="featured-title">Advanced Password Security Suite</h2>
+            <p id="featured-description">An enterprise-grade credential auditing system demonstrating real-time password
+              strength entropy scoring, targeted wordlist mutations based on OSINT profile data, and GPU-accelerated
+              hash recovery analysis. Highlights deep defense-in-depth mitigations against advanced brute-force vectors.
+            </p>
+            <div class="featured-tech" id="featured-tags-container">
+              <span>[AUTH]</span>
+              <span>[SECURITY]</span>
+              <span>[CRYPTO]</span>
+              <span>[OSINT]</span>
+              <span>[SHA-256]</span>
+            </div>
+            <div class="featured-actions">
+              <button class="btn btn-primary" id="featured-read-btn">Read More</button>
+              <button class="btn btn-secondary" id="featured-demo-btn">View Demo</button>
+            </div>
+          </div>
+          <div class="featured-visual">
+            <div class="cyber-hud">
+              <div class="hud-row"><span>SUITE STATUS:</span><span style="color:var(--accent-web);">OPERATIONAL</span>
+              </div>
+              <div class="hud-row"><span>CRACKING RESISTANCE:</span><span style="color:var(--accent-pwd);">99.4%</span>
+              </div>
+              <div class="hud-row"><span>ACTIVE MODULES:</span><span>3 COMPONENT SYSTEMS</span></div>
+              <div class="hud-graph">
+                <div class="hud-bar" style="height:80%;"></div>
+                <div class="hud-bar" style="height:35%; animation-delay: 0.2s;"></div>
+                <div class="hud-bar" style="height:90%; animation-delay: 0.4s;"></div>
+                <div class="hud-bar" style="height:50%; animation-delay: 0.6s;"></div>
+                <div class="hud-bar" style="height:70%; animation-delay: 0.8s;"></div>
+                <div class="hud-bar" style="height:40%; animation-delay: 1s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Card Grid -->
+      <section class="blog-grid" id="blog-grid">
+        <!-- Standard blog cards will be dynamically injected here by main.js -->
+      </section>
+    </main>
+
+    <!-- Blog footer -->
+    <footer class="blog-footer">
+      <p>CYBER SECURITY LAB &copy; 2026</p>
+      <p>Designed for security education and demonstration. Built with <span>SARIF TACHAMO</span></p>
+    </footer>
+  </div>
+
+  <!-- Blog Detail Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-wrapper">
+          <div class="card-icon-wrapper" id="modal-icon">🔐</div>
+          <h2 id="modal-title">Password Checker</h2>
+        </div>
+        <button class="btn-close" id="modal-close-btn">&times;</button>
+      </div>
+
+      <!-- Modal Navigation Tabs -->
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-tab="documentation">DOCUMENTATION</button>
+        <button class="modal-tab-btn" data-tab="demo">SANDBOX DEMO</button>
+      </div>
+
+      <div class="modal-content">
+        <!-- Documentation Tab -->
+        <div class="modal-tab-panel active" id="tab-documentation">
+          <!-- Populated dynamically by main.js -->
+        </div>
+
+        <!-- Sandbox Demo Tab -->
+        <div class="modal-tab-panel" id="tab-demo">
+          <!-- Populated dynamically by main.js based on project type -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal Login Modal Overlay -->
+  <div class="terminal-login-overlay" id="admin-login-modal">
+    <div class="terminal-login-box">
+      <div class="terminal-login-header">
+        <span class="term-title">ACCESS_CONTROL_GATEWAY</span>
+        <button class="btn-term-close" id="admin-login-close">&times;</button>
+      </div>
+      <div class="terminal-login-body">
+        <div class="term-line">> AUTHENTICATION REQUIRED</div>
+        <div class="term-line">> SECURE LINK COMMENCED PORT 443</div>
+        <div class="term-line cmd-line">$ authenticate --admin</div>
+        <form id="admin-login-form" onsubmit="return false;" style="margin-top:1.25rem;">
+          <div class="term-input-row">
+            <span class="prompt">username:</span>
+            <input type="text" id="admin-username" class="term-input" autocomplete="off" required>
+          </div>
+          <div class="term-input-row" style="margin-top:0.75rem;">
+            <span class="prompt">password:</span>
+            <input type="password" id="admin-password" class="term-input" required>
+          </div>
+          <div class="term-error" id="admin-login-error"></div>
+          <button type="submit" class="btn-term-action" id="admin-login-submit">[ INITIATE_OVERRIDE ]</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Workspace View (Swaps with public view) -->
+  <div id="admin-workspace" class="admin-workspace-hidden">
+    <!-- Admin Top Nav -->
+    <header class="admin-nav">
+      <div class="admin-logo">CYBER SECURITY <span>LAB</span> | CONTROL CENTER</div>
+      <div class="admin-session">
+        <span class="role-badge">SUPER ADMIN</span>
+        <span class="user-id">Master09</span>
+        <button class="btn-terminate" id="admin-logout-btn">[ TERMINATE_SESSION ]</button>
+      </div>
+    </header>
+
+    <!-- Admin Main Body Grid -->
+    <div class="admin-container">
+      <!-- Sidebar navigation tabs -->
+      <aside class="admin-sidebar">
+        <ul class="admin-sidebar-nav">
+          <li><button class="admin-side-btn active" data-panel="dashboard">Dashboard</button></li>
+          <li><button class="admin-side-btn" data-panel="projects">Projects CRUD</button></li>
+          <li><button class="admin-side-btn" data-panel="blogs">Blogs CRUD</button></li>
+          <li><button class="admin-side-btn" data-panel="categories">Categories</button></li>
+          <li><button class="admin-side-btn" data-panel="media">Media Library</button></li>
+          <li><button class="admin-side-btn" data-panel="analytics">Analytics</button></li>
+        </ul>
+      </aside>
+
+      <!-- Main view panel workspace -->
+      <main class="admin-main-panel">
+        <!-- 1. Dashboard Panel -->
+        <section class="admin-panel-view active" id="admin-panel-dashboard">
+          <h2 class="panel-heading">SYSTEM CMS OVERVIEW</h2>
+
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Total Projects</div>
+              <div class="stat-card-val" id="cms-total-projects">0</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Published Blogs</div>
+              <div class="stat-card-val" id="cms-published-blogs">0</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Draft Blogs</div>
+              <div class="stat-card-val" id="cms-draft-blogs">0</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Categories</div>
+              <div class="stat-card-val" id="cms-total-categories">0</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Active Visitors</div>
+              <div class="stat-card-val">1,248</div>
+            </div>
+          </div>
+
+          <div class="admin-row" style="margin-top:2rem;">
+            <div class="admin-col">
+              <h3 class="panel-sub-heading">Recent Operation Updates</h3>
+              <div class="console-log-area" id="cms-recent-updates"
+                style="height:220px; font-size:0.75rem; color:var(--text-muted);">
+                <!-- Dynamically populated logging -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Projects CRUD Panel -->
+        <section class="admin-panel-view" id="admin-panel-projects">
+          <div class="panel-action-bar">
+            <h2 class="panel-heading">PROJECTS DATABASE</h2>
+            <button class="btn btn-primary btn-sm" id="btn-new-project">+ Create Project</button>
+          </div>
+
+          <!-- Project List View -->
+          <div id="project-list-view">
+            <div class="cms-filter-row">
+              <input type="text" placeholder="Search projects..." class="demo-textbox" id="project-cms-search"
+                style="max-width:300px;">
+            </div>
+            <div class="cms-table-wrapper">
+              <table class="cms-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Updated Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cms-projects-tbody">
+                  <!-- Injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Project Form View (Create/Update) -->
+          <div id="project-form-view" style="display:none;" class="cms-form-card">
+            <h3 class="panel-sub-heading" id="project-form-title">Create Project</h3>
+            <form id="project-crud-form" onsubmit="return false;">
+              <input type="hidden" id="project-edit-id">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Title *</label>
+                  <input type="text" id="project-form-title-input" class="demo-textbox" required>
+                </div>
+                <div class="form-group">
+                  <label>Slug *</label>
+                  <input type="text" id="project-form-slug-input" class="demo-textbox"
+                    placeholder="e.g. password-checker" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Category *</label>
+                  <select id="project-form-category" class="demo-textbox" required>
+                    <!-- Injected dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Featured Image URL</label>
+                  <input type="text" id="project-form-image" class="demo-textbox" placeholder="e.g. bg_placeholder.png">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Difficulty Level</label>
+                  <select id="project-form-difficulty" class="demo-textbox">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Read Time</label>
+                  <input type="text" id="project-form-readtime" class="demo-textbox" placeholder="e.g. 5 min read">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Short Description * (Max 3 lines on card)</label>
+                <textarea id="project-form-excerpt" class="demo-textbox" style="height:60px;" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>What it is * (Content Overview)</label>
+                <textarea id="project-form-content" class="demo-textbox" style="height:100px;" required></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>How Attackers Exploit It *</label>
+                  <textarea id="project-form-attacker" class="demo-textbox" style="height:80px;" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>How Defenders Respond *</label>
+                  <textarea id="project-form-defender" class="demo-textbox" style="height:80px;" required></textarea>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Tags (Comma separated)</label>
+                <input type="text" id="project-form-tags" class="demo-textbox"
+                  placeholder="[AUTH], [SECURITY], [CRYPTO]">
+              </div>
+
+              <div class="form-row" style="align-items: center; margin-top: 1rem;">
+                <div class="form-group" style="flex-direction: row; gap: 0.5rem;">
+                  <label style="margin-bottom:0;"><input type="checkbox" id="project-form-status-checkbox" checked>
+                    Publish immediately</label>
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-dark);" id="project-autosave-indicator">Autosave enabled
+                </div>
+              </div>
+
+              <div class="form-actions" style="margin-top:1.5rem; display:flex; gap:1rem;">
+                <button type="button" class="demo-btn" id="project-form-save-draft"
+                  style="background:transparent; border-color:var(--border-color); color:var(--text-main);">Save
+                  Draft</button>
+                <button type="submit" class="demo-btn" id="project-form-submit">Publish Project</button>
+                <button type="button" class="demo-btn" id="project-form-cancel"
+                  style="background:transparent; border-color:var(--accent-malware); color:var(--accent-malware);">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. Blogs CRUD Panel -->
+        <section class="admin-panel-view" id="admin-panel-blogs">
+          <div class="panel-action-bar">
+            <h2 class="panel-heading">BLOG ARTICLES</h2>
+            <button class="btn btn-primary btn-sm" id="btn-new-blog">+ Create Blog</button>
+          </div>
+
+          <!-- Blog List View -->
+          <div id="blog-list-view">
+            <div class="cms-table-wrapper">
+              <table class="cms-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Updated Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cms-blogs-tbody">
+                  <!-- Injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Blog Form View (Create/Update) -->
+          <div id="blog-form-view" style="display:none;" class="cms-form-card">
+            <h3 class="panel-sub-heading" id="blog-form-title">Create Blog</h3>
+            <form id="blog-crud-form" onsubmit="return false;">
+              <input type="hidden" id="blog-edit-id">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Title *</label>
+                  <input type="text" id="blog-form-title-input" class="demo-textbox" required>
+                </div>
+                <div class="form-group">
+                  <label>Slug *</label>
+                  <input type="text" id="blog-form-slug-input" class="demo-textbox"
+                    placeholder="e.g. security-incident-response" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Category *</label>
+                  <select id="blog-form-category" class="demo-textbox" required>
+                    <!-- Injected dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Author</label>
+                  <input type="text" id="blog-form-author" class="demo-textbox" value="Master09">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Featured Image URL</label>
+                  <input type="text" id="blog-form-image" class="demo-textbox">
+                </div>
+                <div class="form-group">
+                  <label>Read Time</label>
+                  <input type="text" id="blog-form-readtime" class="demo-textbox" placeholder="e.g. 5 min read">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Summary * (Short intro text)</label>
+                <textarea id="blog-form-summary" class="demo-textbox" style="height:60px;" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Blog Content * (Supports markdown tags, code blocks, tables)</label>
+                <textarea id="blog-form-content" class="demo-textbox"
+                  style="height:150px; font-family:var(--font-mono); font-size:0.8rem;" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Tags (Comma separated)</label>
+                <input type="text" id="blog-form-tags" class="demo-textbox"
+                  placeholder="e.g. [FORENSICS], [INCIDENT], [RAM]">
+              </div>
+
+              <div class="form-row" style="align-items: center; margin-top: 1rem;">
+                <div class="form-group" style="flex-direction: row; gap: 0.5rem;">
+                  <label style="margin-bottom:0;"><input type="checkbox" id="blog-form-status-checkbox" checked> Publish
+                    immediately</label>
+                </div>
+              </div>
+
+              <div class="form-actions" style="margin-top:1.5rem; display:flex; gap:1rem;">
+                <button type="button" class="demo-btn" id="blog-form-save-draft"
+                  style="background:transparent; border-color:var(--border-color); color:var(--text-main);">Save
+                  Draft</button>
+                <button type="submit" class="demo-btn" id="blog-form-submit">Publish Article</button>
+                <button type="button" class="demo-btn" id="blog-form-cancel"
+                  style="background:transparent; border-color:var(--accent-malware); color:var(--accent-malware);">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. Categories Panel -->
+        <section class="admin-panel-view" id="admin-panel-categories">
+          <div class="admin-row">
+            <div class="admin-col" style="flex: 1.2;">
+              <h2 class="panel-heading">MANAGE CATEGORIES</h2>
+              <div class="cms-table-wrapper">
+                <table class="cms-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Slug</th>
+                      <th>Color (Glow CSS)</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cms-categories-tbody">
+                    <!-- Injected dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-col" style="flex: 0.8; max-width: 380px;">
+              <div class="cms-form-card" style="margin-top: 2rem;">
+                <h3 class="panel-sub-heading" id="cat-form-title">Create Category</h3>
+                <form id="cat-crud-form" onsubmit="return false;">
+                  <input type="hidden" id="cat-edit-id">
+                  <div class="form-group">
+                    <label>Category Name *</label>
+                    <input type="text" id="cat-form-name" class="demo-textbox" required
+                      placeholder="e.g. Cloud Security">
+                  </div>
+                  <div class="form-group">
+                    <label>Category Slug *</label>
+                    <input type="text" id="cat-form-slug" class="demo-textbox" required
+                      placeholder="e.g. cloud-security">
+                  </div>
+                  <div class="form-group">
+                    <label>Accent Glow Color *</label>
+                    <input type="color" id="cat-form-color" class="demo-textbox"
+                      style="height:40px; padding:2px; cursor:pointer;" value="#FF00EA">
+                  </div>
+                  <button type="submit" class="demo-btn" id="cat-form-submit" style="width:100%; margin-top:1rem;">Add
+                    Category</button>
+                  <button type="button" class="demo-btn" id="cat-form-cancel"
+                    style="width:100%; margin-top:0.5rem; background:transparent; display:none;">Cancel Edit</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Media Library Panel -->
+        <section class="admin-panel-view" id="admin-panel-media">
+          <h2 class="panel-heading">MEDIA LIBRARY</h2>
+
+          <div class="admin-row">
+            <div class="admin-col">
+              <!-- Drag & Drop Upload Zone -->
+              <div class="media-upload-zone" id="media-drop-zone">
+                <span>📂</span>
+                <p>Drag &amp; drop files here, or click to browse</p>
+                <input type="file" id="media-file-input" style="display:none;">
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-filter-row" style="margin-top: 2rem; display:flex; justify-content:space-between; gap:1rem;">
+            <input type="text" placeholder="Search files..." class="demo-textbox" id="media-search"
+              style="max-width:300px;">
+            <select id="media-filter-type" class="demo-textbox" style="max-width:150px;">
+              <option value="all">All Types</option>
+              <option value="image">Images</option>
+              <option value="pdf">PDF Docs</option>
+            </select>
+          </div>
+
+          <!-- Media grid -->
+          <div class="media-grid" id="cms-media-grid"
+            style="margin-top:1.5rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:1.25rem;">
+            <!-- Injected dynamically -->
+          </div>
+        </section>
+
+        <!-- 6. Analytics Panel -->
+        <section class="admin-panel-view" id="admin-panel-analytics">
+          <h2 class="panel-heading">SYSTEM PERFORMANCE ANALYTICS</h2>
+
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Most Viewed Project</div>
+              <div class="stat-card-val" style="font-size:1.15rem; color:var(--accent-pwd);" id="analytics-top-project">
+                Password Checker</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Most Viewed Blog</div>
+              <div class="stat-card-val" style="font-size:1.15rem; color:var(--accent-crypto);" id="analytics-top-blog">
+                AES vs RSA</div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="stat-card-label">Last Uploaded Content</div>
+              <div class="stat-card-val" style="font-size:1.15rem; color:var(--accent-forensics);"
+                id="analytics-last-update">Memory Investigator</div>
+            </div>
+          </div>
+
+          <!-- SVG Charts container -->
+          <div class="admin-row" style="margin-top:2rem; display:grid; grid-template-columns:1fr; gap:2rem;">
+            <div class="admin-col">
+              <h3 class="panel-sub-heading">Daily Traffic Telemetry (Last 7 Days)</h3>
+              <!-- Inline SVG Chart -->
+              <div
+                style="background:#0A0C10; padding:1.5rem; border:1px solid var(--border-color); border-radius:8px; display:flex; justify-content:center; align-items:center;">
+                <svg viewBox="0 0 500 200" width="100%" height="220" style="overflow:visible;">
+                  <!-- Grid Lines -->
+                  <line x1="30" y1="20" x2="480" y2="20" stroke="#1F2A3A" stroke-dasharray="3,3" />
+                  <line x1="30" y1="70" x2="480" y2="70" stroke="#1F2A3A" stroke-dasharray="3,3" />
+                  <line x1="30" y1="120" x2="480" y2="120" stroke="#1F2A3A" stroke-dasharray="3,3" />
+                  <line x1="30" y1="170" x2="480" y2="170" stroke="#1F2A3A" />
+
+                  <!-- Y-Axis Labels -->
+                  <text x="5" y="25" fill="#718096" font-size="9" font-family="monospace">1500</text>
+                  <text x="5" y="75" fill="#718096" font-size="9" font-family="monospace">1000</text>
+                  <text x="5" y="125" fill="#718096" font-size="9" font-family="monospace">500</text>
+                  <text x="15" y="175" fill="#718096" font-size="9" font-family="monospace">0</text>
+
+                  <!-- Line Path -->
+                  <path d="M 50 140 L 120 110 L 190 90 L 260 130 L 330 60 L 400 40 L 470 25" fill="none"
+                    stroke="var(--accent-pwd)" stroke-width="3" />
+
+                  <!-- Data Dots -->
+                  <circle cx="50" cy="140" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="120" cy="110" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="190" cy="90" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="260" cy="130" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="330" cy="60" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="400" cy="40" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+                  <circle cx="470" cy="25" r="4" fill="#0A0C10" stroke="var(--accent-pwd)" stroke-width="2" />
+
+                  <!-- X-Axis Labels -->
+                  <text x="40" y="190" fill="#718096" font-size="9" font-family="monospace">Mon</text>
+                  <text x="110" y="190" fill="#718096" font-size="9" font-family="monospace">Tue</text>
+                  <text x="180" y="190" fill="#718096" font-size="9" font-family="monospace">Wed</text>
+                  <text x="250" y="190" fill="#718096" font-size="9" font-family="monospace">Thu</text>
+                  <text x="320" y="190" fill="#718096" font-size="9" font-family="monospace">Fri</text>
+                  <text x="390" y="190" fill="#718096" font-size="9" font-family="monospace">Sat</text>
+                  <text x="460" y="190" fill="#718096" font-size="9" font-family="monospace">Sun</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Overlay Modal -->
+  <div class="terminal-login-overlay" id="cms-delete-modal">
+    <div class="terminal-login-box" style="border-color:var(--accent-malware); max-width:400px;">
+      <div class="terminal-login-header" style="border-bottom-color:rgba(255, 0, 64, 0.2);">
+        <span class="term-title" style="color:var(--accent-malware);">WARNING: DELETION CONFIRMATION</span>
+      </div>
+      <div class="terminal-login-body">
+        <p style="font-size:0.85rem; line-height:1.5;">Are you sure you want to delete this resource?<br>This action
+          cannot be undone and will immediately sync with the database indices.</p>
+        <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+          <button class="demo-btn" id="cms-delete-confirm-btn"
+            style="flex:1; background:var(--accent-malware); border-color:var(--accent-malware); color:#0A0C10;">Delete
+            Resource</button>
+          <button class="demo-btn" id="cms-delete-cancel-btn"
+            style="flex:1; background:transparent; border-color:var(--border-color); color:var(--text-main);">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

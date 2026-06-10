@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN CONTROL CENTER | SARIF TACHAMO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Orbitron:wght@400;700;900&family=VT323&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <div class="scanlines"></div>
+
+    <nav class="cyber-nav">
+        <div class="container nav-flex">
+            <div class="logo neon-text">
+                <span class="logo-icon">⬢</span> [SARIF TACHAMO]
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">./INTEL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="admin-view" style="display: block;">
+        <div class="container">
+            <div id="admin-login" class="glass-card login-shell">
+                <h2 class="neon-text-cyan">> ACCESS_CONTROL_GATE</h2>
+                <form id="admin-login-form" class="cyber-form">
+                    <input type="password" id="admin-pass" placeholder="ENTER_ENCRYPTION_KEY" required>
+                    <button type="submit" class="btn-cyber">[ INITIATE_OVERRIDE ]</button>
+                </form>
+                <div id="login-feedback"></div>
+            </div>
+
+            <div id="admin-dashboard" class="hidden">
+                <div class="dashboard-header glass-card">
+                    <h1 class="neon-text">> CYBER_CONTROL_CENTER</h1>
+                    <button id="logout-btn" class="btn-cyber red">[ TERMINATE_SESSION ]</button>
+                </div>
+                <div class="admin-tab-nav" id="admin-tab-nav">
+                    <button class="admin-nav-tab active" data-tab="posts">POSTS</button>
+                    <button class="admin-nav-tab" data-tab="new">NEW_POST</button>
+                </div>
+                <div class="glass-card admin-tab-content" id="admin-tab-content">
+                    <div id="tab-posts" class="admin-tab-pane">
+                        <h3 class="neon-text-cyan" style="margin-bottom: 1rem;">MANAGE_POSTS</h3>
+                        <div id="admin-posts-list" class="admin-list"></div>
+                    </div>
+                    <div id="tab-new" class="admin-tab-pane hidden">
+                        <h3 class="neon-text-cyan" style="margin-bottom: 1rem;">DEPLOY_NEW_POST</h3>
+                        <form id="post-form" class="cyber-form">
+                            <input type="hidden" id="post-id">
+                            <div class="input-wrapper">
+                                <span class="input-label">[ TITLE ]</span>
+                                <input type="text" id="post-title" placeholder="POST_TITLE_IDENTIFIER" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <span class="input-label">[ CONTENT ] (Markdown supported)</span>
+                                <textarea id="post-content" placeholder="FULL_INTEL_CONTENT" required></textarea>
+                            </div>
+                            <div class="input-wrapper">
+                                <span class="input-label">[ EXCERPT ] (optional)</span>
+                                <textarea id="post-excerpt"
+                                    placeholder="SHORT_SUMMARY_OR_LEAVE_EMPTY_FOR_AUTO"></textarea>
+                            </div>
+                            <div class="input-wrapper">
+                                <span class="input-label">[ IMAGE_URL ]</span>
+                                <input type="url" id="post-image" placeholder="DIRECT_IMAGE_URL">
+                            </div>
+                            <div class="input-wrapper">
+                                <span class="input-label">[ DATE ]</span>
+                                <input type="datetime-local" id="post-date">
+                            </div>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <button type="submit" class="btn-cyber">[ SAVE_POST ]</button>
+                                <button type="button" id="cancel-edit" class="btn-cyber hidden">[ CANCEL_EDIT ]</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span> My Blog. All rights reserved@ SARIF TACHAMO</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script type="module" src="blog.js"></script>
+</body>
+
+</html>
