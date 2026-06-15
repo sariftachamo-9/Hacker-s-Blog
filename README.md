@@ -21,7 +21,7 @@ A client-side blog application mimicking the design of sariftachamo.com.np, with
 
 1. Click the 🔒 ADMIN button in the bottom-right corner
 2. Or visit `admin.html` directly
-3. Password: `admin123`
+
 
 ## Admin Features
 
