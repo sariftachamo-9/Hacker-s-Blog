@@ -1,6 +1,6 @@
 # Cyber Intel Blog
 
-A client-side blog application mimicking the design of sariftachamo.com.np, with no phases 0-4 animation.
+A client-side blog application mimicking the design of sariftachamo.com.np, and is connect inside the "Sariftachamo.com.np" with timely update too.
 
 ## Files
 
