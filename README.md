@@ -19,7 +19,7 @@ A client-side blog application mimicking the design of sariftachamo.com.np, with
 
 ## Admin Access
 
-1. Click the 🔒 ADMIN button in the bottom-right corner
+1. Click the ADMIN button in the bottom-right corner
 2. Or visit `admin.html` directly
 
 
